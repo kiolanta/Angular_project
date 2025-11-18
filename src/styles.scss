@@ -1,0 +1,11 @@
+@import 'assets/styles/variables';
+@import 'assets/styles/animations';
+@import 'assets/styles/mixins';
+@import 'assets/styles/tables';
+
+/* Глобальні налаштування */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+}

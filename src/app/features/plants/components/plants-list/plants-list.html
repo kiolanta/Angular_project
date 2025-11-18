@@ -1,0 +1,47 @@
+<div class="plants-container">
+  <div class="header">
+    <h1>Список рослин</h1>
+    <button class="btn btn-primary">Додати рослину</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Завантаження...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadPlants()">Спробувати знову</button>
+  </div>
+
+  <div *ngIf="!isLoading && !error" class="plants-list">
+    <div *ngIf="plants.length === 0" class="no-data">
+      <p>Немає рослин</p>
+    </div>
+
+    <table *ngIf="plants.length > 0" class="plants-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Назва</th>
+          <th>Вид</th>
+          <th>Дата посадки</th>
+          <th>Місцезнаходження</th>
+          <th>Дії</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let plant of plants">
+          <td>{{ plant.id }}</td>
+          <td>{{ plant.name }}</td>
+          <td>{{ plant.species }}</td>
+          <td>{{ plant.datePlanted | date:'dd.MM.yyyy' }}</td>
+          <td>{{ plant.location || '-' }}</td>
+          <td>
+            <button class="btn btn-sm btn-edit">Редагувати</button>
+            <button class="btn btn-sm btn-delete" (click)="deletePlant(plant.id)">Видалити</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
